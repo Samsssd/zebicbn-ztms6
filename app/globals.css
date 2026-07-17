@@ -8,23 +8,23 @@
  * the @theme inline mapping so Tailwind utilities like bg-primary keep working.
  */
 :root {
-  --background: #fdfcfa;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f3f0;
-  --muted-foreground: #78716c;
-  --border: #e7e2dc;
-  --input: #e7e2dc;
-  --primary: #1c1917;
-  --primary-foreground: #fdfcfa;
-  --secondary: #f5f3f0;
-  --secondary-foreground: #1c1917;
-  --accent: #ea683c;
-  --accent-foreground: #ffffff;
+  --background: #0a0a0b;
+  --foreground: #f4f3f1;
+  --card: #111113;
+  --card-foreground: #f4f3f1;
+  --muted: #18181b;
+  --muted-foreground: #8b8b92;
+  --border: #26262b;
+  --input: #2a2a30;
+  --primary: #f4f3f1;
+  --primary-foreground: #0a0a0b;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f3f1;
+  --accent: #d4a24e;
+  --accent-foreground: #0a0a0b;
   --destructive: #dc2626;
-  --ring: #ea683c;
-  --radius: 0.75rem;
+  --ring: #d4a24e;
+  --radius: 0.625rem;
 }
 
 @theme inline {
@@ -49,9 +49,88 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ambient luxe gradient mesh */
+.bg-mesh {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(212, 162, 78, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 50% at 100% 0%, rgba(212, 162, 78, 0.06), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 0% 30%, rgba(120, 120, 140, 0.05), transparent 60%);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 80%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.gold-line {
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #e8c87a 0%, #d4a24e 40%, #b8862f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.card-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.card-glass:hover {
+  border-color: rgba(212, 162, 78, 0.35);
+}
+
+.hairline {
+  border-top: 1px solid var(--border);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
 }
